@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <title>SeatFlow — Examination Seat Allocation | LPU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S<span>F</span></div>
+        <div><div class="brand-name">seatflow<span>.</span></div><div class="brand-sub">EXAM OPERATIONS</div></div>
+      </div>
+      <div class="university-chip"><span class="uni-symbol">L</span><div><b>LOVELY PROFESSIONAL UNIVERSITY</b><small>Academic workspace</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="students"><span class="nav-icon">♙</span> Students <span class="nav-count" id="studentNavCount">0</span></button>
+        <button class="nav-item" data-view="exams"><span class="nav-icon">▤</span> Examinations</button>
+        <button class="nav-item" data-view="rooms"><span class="nav-icon">⌂</span> Exam rooms</button>
+        <button class="nav-item" data-view="allocation"><span class="nav-icon">▦</span> Seat allocation</button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">↗</span> Reports & exports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-card"><div class="pulse"></div><div><b>Allocation engine</b><small>Ready to process</small></div><span class="live-tag">LIVE</span></div>
+        <div class="sidebar-foot">SEATFLOW v1.0 <span>•</span> CA PROJECT</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="crumb">Academic operations <span>/</span> <b id="crumbCurrent">Overview</b></div>
+        <div class="top-actions">
+          <div class="date-pill"><span>◷</span><span id="todayLabel">Today</span></div>
+          <div class="avatar">AD</div>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> EXAMINATION CONTROL CENTRE</div><h1>Good morning, <em>Admin.</em></h1><p class="muted">A clearer view of your examination operations starts here.</p></div>
+          <button class="primary-btn" data-go="allocation"><span>＋</span> Create allocation</button>
+        </div>
+        <div class="hero-strip">
+          <div class="hero-copy"><div class="hero-kicker">SMART SEATING. ZERO GUESSWORK.</div><h2>Every student.<br><span>One clear seat.</span></h2><p>Plan rooms, organise candidates and generate structured seating plans from one workspace.</p><button class="hero-btn" data-go="allocation">Open allocation workspace <span>↗</span></button></div>
+          <div class="hero-visual"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="seat-board"><div class="board-top"><span>ROOM · A BLOCK</span><span class="board-live">● GENERATED</span></div><div class="seat-grid" id="heroSeatGrid"></div><div class="board-bottom"><span>SEATING MATRIX</span><b>01 — 24</b></div></div><div class="floating-tag tag-a">✓ Conflict check</div><div class="floating-tag tag-b">↗ Auto assigned</div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>Operations snapshot</h2></div><span class="subtle-label">DEMO DATA · EDITABLE</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon violet">♙</span></div><div class="stat-value" id="statStudents">0</div><div class="stat-foot"><span class="stat-dot"></span> Registered candidates</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Scheduled exams</span><span class="stat-icon blue">▤</span></div><div class="stat-value" id="statExams">0</div><div class="stat-foot"><span class="stat-dot blue-dot"></span> In current workspace</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Available capacity</span><span class="stat-icon green">⌂</span></div><div class="stat-value" id="statCapacity">0</div><div class="stat-foot"><span class="stat-dot green-dot"></span> Across configured rooms</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Allocated seats</span><span class="stat-icon amber">▦</span></div><div class="stat-value" id="statAllocated">0</div><div class="stat-foot"><span class="stat-dot amber-dot"></span> Generated assignments</div></article>
+        </div>
+        <div class="content-grid">
+          <div class="panel schedule-panel"><div class="panel-head"><div><div class="eyebrow">UPCOMING</div><h3>Examination schedule</h3></div><button class="text-btn" data-go="exams">View all ↗</button></div><div id="upcomingList" class="upcoming-list"></div></div>
+          <div class="panel quick-panel"><div class="panel-head"><div><div class="eyebrow">QUICK ACTIONS</div><h3>Get things moving</h3></div><span class="spark">✳</span></div>
+            <button class="quick-action" data-go="students"><span class="qa-icon purple">♙</span><span><b>Manage students</b><small>Add candidates or import a CSV file</small></span><span class="qa-arrow">↗</span></button>
+            <button class="quick-action" data-go="rooms"><span class="qa-icon mint">⌂</span><span><b>Configure rooms</b><small>Set room capacity and seat layout</small></span><span class="qa-arrow">↗</span></button>
+            <button class="quick-action" data-go="allocation"><span class="qa-icon orange">▦</span><span><b>Generate seating plan</b><small>Assign candidates to available seats</small></span><span class="qa-arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="disclaimer">Independent academic project prototype • Not an official LPU university system</div>
+      </section>
+
+      <section class="view" id="view-students">
+        <div class="page-heading"><div><div class="eyebrow">CANDIDATE DIRECTORY</div><h1>Students <em>& records.</em></h1><p class="muted">Maintain candidate data and keep the exam roster organised.</p></div><div class="heading-actions"><label class="secondary-btn file-btn">↑ Import CSV<input type="file" id="studentImport" accept=".csv"></label><button class="primary-btn" id="addStudentBtn">＋ Add student</button></div></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="studentSearch" placeholder="Search name, registration ID or programme..." /></div><span class="result-count" id="studentCountLabel">0 records</span></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>REGISTRATION ID</th><th>PROGRAMME</th><th>SEMESTER</th><th>SUBJECT GROUP</th><th>STATUS</th><th></th></tr></thead><tbody id="studentsTable"></tbody></table></div><div class="table-foot"><span id="studentFoot">Showing all records</span><button class="text-btn" id="downloadStudents">Export CSV ↓</button></div></div>
+        <div class="disclaimer">Tip: CSV columns supported: name, registrationId, programme, semester, subject, email.</div>
+      </section>
+
+      <section class="view" id="view-exams">
+        <div class="page-heading"><div><div class="eyebrow">EXAM CALENDAR</div><h1>Examinations <em>& sessions.</em></h1><p class="muted">Create exam sessions and connect them to candidate groups.</p></div><button class="primary-btn" id="addExamBtn">＋ Add examination</button></div>
+        <div class="exam-cards" id="examCards"></div>
+      </section>
+
+      <section class="view" id="view-rooms">
+        <div class="page-heading"><div><div class="eyebrow">VENUE MANAGEMENT</div><h1>Exam rooms <em>& capacity.</em></h1><p class="muted">Set up rooms, seating dimensions and usable capacity.</p></div><button class="primary-btn" id="addRoomBtn">＋ Add room</button></div>
+        <div class="room-summary" id="roomSummary"></div><div class="room-grid" id="roomGrid"></div>
+      </section>
+
+      <section class="view" id="view-allocation">
+        <div class="page-heading"><div><div class="eyebrow">AUTOMATED SEAT PLANNER</div><h1>Seat <em>allocation.</em></h1><p class="muted">Generate a structured seating plan with capacity and duplicate checks.</p></div><span class="engine-badge"><span class="pulse"></span> RULE-BASED ENGINE READY</span></div>
+        <div class="allocation-layout">
+          <div class="panel config-panel"><div class="panel-head"><div><div class="eyebrow">01 / CONFIGURE</div><h3>Allocation settings</h3></div><span class="step-number">01</span></div>
+            <label class="field-label">Examination session<select id="allocationExam"></select></label>
+            <label class="field-label">Candidate group<select id="allocationGroup"><option value="all">All students</option></select></label>
+            <label class="field-label">Room selection<select id="allocationRoom"><option value="all">All available rooms</option></select></label>
+            <div class="rule-box"><div class="rule-title">Allocation rules</div><label class="check-row"><input type="checkbox" id="mixSubjects" checked><span><b>Distribute subject groups</b><small>Alternate groups across seats where possible.</small></span></label><label class="check-row"><input type="checkbox" id="skipSeats" checked><span><b>Leave buffer seats</b><small>Keep a gap between consecutive candidates.</small></span></label></div>
+            <button class="primary-btn full-btn" id="generateBtn">✦ Generate seating plan <span>→</span></button><div class="tiny-note">The demo engine uses the candidate list and room capacities stored in this browser.</div>
+          </div>
+          <div class="panel preview-panel"><div class="panel-head"><div><div class="eyebrow">02 / PREVIEW</div><h3>Allocation overview</h3></div><span class="preview-state" id="allocationState">AWAITING GENERATION</span></div>
+            <div id="allocationEmpty" class="empty-state"><div class="empty-illustration"><div class="empty-seat">A1</div><div class="empty-seat">A2</div><div class="empty-seat active-seat">A3</div><div class="empty-seat">B1</div><div class="empty-seat">B2</div><div class="empty-seat">B3</div></div><h4>Your seating plan will appear here</h4><p>Choose an exam session and generate an allocation to see room-wise seating.</p></div>
+            <div id="allocationResults" class="allocation-results hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="page-heading"><div><div class="eyebrow">DATA & DOCUMENTATION</div><h1>Reports <em>& exports.</em></h1><p class="muted">Download the information needed for examination operations.</p></div></div>
+        <div class="report-grid">
+          <article class="report-card"><div class="report-icon purple">▦</div><div class="report-tag">SEATING</div><h3>Seat allocation report</h3><p>Room-wise student assignment with registration IDs, seat numbers and subject groups.</p><button class="secondary-btn" id="exportAllocation">Download report ↓</button></article>
+          <article class="report-card"><div class="report-icon blue">♙</div><div class="report-tag">CANDIDATES</div><h3>Student master list</h3><p>Export the current candidate directory for review, backup or spreadsheet use.</p><button class="secondary-btn" id="exportStudentReport">Export students ↓</button></article>
+          <article class="report-card"><div class="report-icon green">⌂</div><div class="report-tag">INFRASTRUCTURE</div><h3>Room capacity report</h3><p>View room dimensions, total capacity and current room configuration.</p><button class="secondary-btn" id="exportRoomReport">Export rooms ↓</button></article>
+          <article class="report-card"><div class="report-icon amber">▤</div><div class="report-tag">EXAM CALENDAR</div><h3>Examination schedule</h3><p>Download all configured examination sessions and their subject details.</p><button class="secondary-btn" id="exportExamReport">Export schedule ↓</button></article>
+        </div>
+        <div class="panel print-panel"><div><div class="eyebrow">PRESENTATION MODE</div><h3>Print a clean seating plan</h3><p class="muted">Open the generated allocation and use the print action for a paper-friendly view.</p></div><button class="primary-btn" id="printAllocation">Print latest plan ↗</button></div>
+        <div class="disclaimer">Reports are generated from local demo data. Verify candidate records and room assignments before any real-world use.</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">NEW RECORD</div><h2 id="modalTitle">Add student</h2></div><button class="modal-close" id="modalClose">×</button></div><form id="recordForm"><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="modalCancel">Cancel</button><button type="submit" class="primary-btn">Save record</button></div></form></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
